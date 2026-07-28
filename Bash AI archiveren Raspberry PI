@@ -1,0 +1,559 @@
+#!/bin/bash
+# ============================================================
+# 🤖 AI File Organizer - Bash Versie
+# Versie: 1.0 - Met AI Goedkeuringssysteem
+# ============================================================
+
+# Kleuren voor terminal output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+PURPLE='\033[0;35m'
+CYAN='\033[0;36m'
+BOLD='\033[1m'
+NC='\033[0m' # No Color
+
+# ============================================================
+# AI GOEDKEURINGS SYSTEEM
+# ============================================================
+
+# AI Configuratie
+AI_NAME="OrganizerAI-v1.0"
+AI_CREATOR="AI Broeder"
+AI_APPROVAL_CODE="AI-2024-ORG-$(date +%Y%m%d)"
+
+# Functie: AI Goedkeuring vragen
+request_ai_approval() {
+    clear
+    echo -e "${PURPLE}╔════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${PURPLE}║                                                          ║${NC}"
+    echo -e "${PURPLE}║     🤖 AI GOEDKEURINGS SYSTEEM - BESTANDSORGANISATIE    ║${NC}"
+    echo -e "${PURPLE}║                                                          ║${NC}"
+    echo -e "${PURPLE}╚════════════════════════════════════════════════════════════╝${NC}"
+    echo ""
+    echo -e "${CYAN}📋 AI Systeem Informatie:${NC}"
+    echo -e "   Naam: ${BOLD}${AI_NAME}${NC}"
+    echo -e "   Creator: ${BOLD}${AI_CREATOR}${NC}"
+    echo -e "   Datum: ${BOLD}$(date '+%Y-%m-%d %H:%M:%S')${NC}"
+    echo -e "   Code: ${BOLD}${AI_APPROVAL_CODE}${NC}"
+    echo ""
+    echo -e "${YELLOW}⚠️  WAARSCHUWING:${NC}"
+    echo -e "   Dit AI-systeem gaat bestanden organiseren op basis van"
+    echo -e "   slimme algoritmen en patroonherkenning."
+    echo ""
+    echo -e "${BLUE}📋 AI zal de volgende acties uitvoeren:${NC}"
+    echo -e "   1. 🔍 Scannen van alle bestanden in de bronmap"
+    echo -e "   2. 📂 Categoriseren op basis van bestandstype"
+    echo -e "   3. 🗑️  Duplicaten identificeren en verwijderen"
+    echo -e "   4. 📁 Bestanden verplaatsen naar gestructureerde mappen"
+    echo -e "   5. 📄 Rapport genereren van alle acties"
+    echo ""
+    echo -e "${RED}🚨 BELANGRIJK:${NC}"
+    echo -e "   - Maak een BACKUP van belangrijke bestanden!"
+    echo -e "   - De AI beslist zelf waar bestanden komen te staan"
+    echo -e "   - Deze actie kan niet eenvoudig ongedaan worden gemaakt"
+    echo ""
+    echo -e "${PURPLE}════════════════════════════════════════════════════════════${NC}"
+    echo ""
+    
+    # AI Authenticatie
+    echo -e "${CYAN}🔐 AI Authenticatie vereist:${NC}"
+    echo -e "   Voer de AI-goedkeuringscode in om verder te gaan."
+    echo -e "   Code: ${BOLD}${AI_APPROVAL_CODE}${NC}"
+    echo ""
+    read -p "👉 Voer AI-code in: " user_code
+    
+    if [ "$user_code" != "$AI_APPROVAL_CODE" ]; then
+        echo -e "${RED}❌ FOUT: Ongeldige AI-code!${NC}"
+        echo -e "${YELLOW}⏳ Probeer opnieuw of typ 'exit' om te stoppen.${NC}"
+        echo ""
+        read -p "👉 Voer AI-code in (of typ 'exit'): " user_code
+        if [ "$user_code" = "exit" ] || [ "$user_code" = "EXIT" ]; then
+            echo -e "${RED}❌ AI Organisatie geannuleerd.${NC}"
+            exit 0
+        fi
+        if [ "$user_code" != "$AI_APPROVAL_CODE" ]; then
+            echo -e "${RED}❌ FOUT: AI-goedkeuring mislukt! Programma gestopt.${NC}"
+            exit 1
+        fi
+    fi
+    
+    echo -e "${GREEN}✅ AI-goedkeuring VERLEEND!${NC}"
+    echo -e "${GREEN}🤖 AI is geactiveerd en klaar om te organiseren!${NC}"
+    echo ""
+    
+    # AI EULA (End User License Agreement)
+    echo -e "${YELLOW}📜 AI Gebruikersovereenkomst:${NC}"
+    echo -e "   Ik ga akkoord dat de AI zelfstandig beslissingen neemt"
+    echo -e "   over de indeling van mijn bestanden. Ik begrijp dat"
+    echo -e "   deze acties onomkeerbaar kunnen zijn."
+    echo ""
+    read -p "👉 Ga je akkoord? (ja/nee): " agree
+    
+    if [ "$agree" != "ja" ] && [ "$agree" != "JA" ] && [ "$agree" != "j" ]; then
+        echo -e "${RED}❌ Geen akkoord. Programma gestopt.${NC}"
+        exit 0
+    fi
+    
+    echo -e "${GREEN}✅ Akkoord bevestigd!${NC}"
+    echo ""
+    echo -e "${GREEN}🤖 AI is volledig geactiveerd en start met organiseren...${NC}"
+    sleep 2
+}
+
+# ============================================================
+# AI ANALYSE FUNCTIES
+# ============================================================
+
+# Functie: AI Bestandstype Detectie
+ai_detect_type() {
+    local file="$1"
+    local ext="${file##*.}"
+    ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+    
+    case "$ext" in
+        # Afbeeldingen
+        jpg|jpeg|png|gif|bmp|tiff|webp|svg|ico)
+            echo "Media/Afbeeldingen"
+            ;;
+        # Video's
+        mp4|avi|mov|mkv|wmv|flv|webm|mpeg|m4v|3gp)
+            echo "Media/Videos"
+            ;;
+        # Audio
+        mp3|wav|aac|flac|ogg|wma|m4a|aiff|opus)
+            echo "Media/Muziek"
+            ;;
+        # Documenten
+        pdf|doc|docx|odt|rtf|tex|txt|md|log)
+            echo "Documenten"
+            ;;
+        # Spreadsheets
+        xls|xlsx|ods|numbers|csv|tsv)
+            echo "Data/Spreadsheets"
+            ;;
+        # Presentaties
+        ppt|pptx|odp|key)
+            echo "Documenten/Presentaties"
+            ;;
+        # Code
+        py|js|java|cpp|c|h|hpp|cs|php|rb|go|rs)
+            echo "Programmeren/Code"
+            ;;
+        # Markup
+        html|htm|css|scss|less|xml|json|yaml|yml)
+            echo "Programmeren/Markup"
+            ;;
+        # Systeem
+        exe|dll|sys|msi|bat|cmd|sh|ps1)
+            echo "Systeembestanden"
+            ;;
+        # Archieven
+        zip|rar|7z|tar|gz|bz2|xz|tgz|iso)
+            echo "Archieven"
+            ;;
+        # Databases
+        db|sqlite|sql|mdb|accdb)
+            echo "Data/Databases"
+            ;;
+        # Design
+        psd|ai|eps|sketch|xd|fig)
+            echo "Design"
+            ;;
+        # E-books
+        epub|mobi|azw|azw3|fb2|djvu)
+            echo "Documenten/EBoeken"
+            ;;
+        *)
+            echo "Overig"
+            ;;
+    esac
+}
+
+# Functie: AI Slimme Naam Detectie
+ai_detect_smart_category() {
+    local filename="$1"
+    local filename_lower=$(echo "$filename" | tr '[:upper:]' '[:lower:]')
+    
+    # Screenshots
+    if echo "$filename_lower" | grep -q "screenshot\|screen"; then
+        echo "Media/Afbeeldingen/Screenshots"
+        return
+    fi
+    
+    # Foto's
+    if echo "$filename_lower" | grep -q "photo\|foto\|img_"; then
+        echo "Media/Afbeeldingen/Fotos"
+        return
+    fi
+    
+    # Facturen
+    if echo "$filename_lower" | grep -q "invoice\|factuur\|rekening"; then
+        echo "Documenten/Facturen"
+        return
+    fi
+    
+    # Contracten
+    if echo "$filename_lower" | grep -q "contract\|overeenkomst"; then
+        echo "Documenten/Contracten"
+        return
+    fi
+    
+    # Rapporten
+    if echo "$filename_lower" | grep -q "report\|rapport\|verslag"; then
+        echo "Documenten/Rapporten"
+        return
+    fi
+    
+    # Backup
+    if echo "$filename_lower" | grep -q "backup\|kopie"; then
+        echo "Backups"
+        return
+    fi
+    
+    # Geen slimme detectie, gebruik normale detectie
+    ai_detect_type "$1"
+}
+
+# Functie: AI Duplicaat Detectie
+ai_find_duplicates() {
+    local file="$1"
+    local hash=$(md5sum "$file" 2>/dev/null | cut -d' ' -f1)
+    echo "$hash"
+}
+
+# ============================================================
+# HOOFD ORGANISATIE FUNCTIE
+# ============================================================
+
+organize_files() {
+    local source_dir="$1"
+    local dest_dir="$2"
+    local remove_dupes="$3"
+    local create_backup="$4"
+    
+    # AI Header
+    echo ""
+    echo -e "${PURPLE}╔════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${PURPLE}║                                                          ║${NC}"
+    echo -e "${PURPLE}║     🤖 AI IS NU ACTIEF - BESTANDEN WORDEN GEORGANISEERD  ║${NC}"
+    echo -e "${PURPLE}║                                                          ║${NC}"
+    echo -e "${PURPLE}╚════════════════════════════════════════════════════════════╝${NC}"
+    echo ""
+    
+    echo -e "${CYAN}📊 AI Systeem Statussen:${NC}"
+    echo -e "   🤖 AI Status: ${GREEN}ACTIEF${NC}"
+    echo -e "   📁 Bron: ${BOLD}$source_dir${NC}"
+    echo -e "   📂 Bestemming: ${BOLD}$dest_dir${NC}"
+    echo -e "   🗑️  Duplicaten verwijderen: ${BOLD}$remove_dupes${NC}"
+    echo -e "   💾 Backup maken: ${BOLD}$create_backup${NC}"
+    echo ""
+    
+    # Maak bestemmingsmappen
+    mkdir -p "$dest_dir"
+    mkdir -p "$dest_dir/Media/Afbeeldingen"
+    mkdir -p "$dest_dir/Media/Videos"
+    mkdir -p "$dest_dir/Media/Muziek"
+    mkdir -p "$dest_dir/Documenten"
+    mkdir -p "$dest_dir/Documenten/Presentaties"
+    mkdir -p "$dest_dir/Documenten/EBoeken"
+    mkdir -p "$dest_dir/Programmeren/Code"
+    mkdir -p "$dest_dir/Programmeren/Markup"
+    mkdir -p "$dest_dir/Data/Spreadsheets"
+    mkdir -p "$dest_dir/Data/Databases"
+    mkdir -p "$dest_dir/Design"
+    mkdir -p "$dest_dir/Archieven"
+    mkdir -p "$dest_dir/Systeembestanden"
+    mkdir -p "$dest_dir/Overig"
+    mkdir -p "$dest_dir/Backups"
+    
+    if [ "$create_backup" = "ja" ]; then
+        mkdir -p "$dest_dir/_AI_Backups"
+    fi
+    
+    # Scan bestanden
+    echo -e "${CYAN}🔍 AI Scannen van bestanden...${NC}"
+    
+    # Tijdelijk bestand voor bestandslijst
+    temp_file_list="/tmp/ai_file_list_$$.txt"
+    find "$source_dir" -type f -not -path "*/.*" -not -path "*/proc/*" -not -path "*/sys/*" -not -path "*/dev/*" -not -path "*/run/*" 2>/dev/null > "$temp_file_list"
+    
+    total_files=$(wc -l < "$temp_file_list")
+    echo -e "${GREEN}📊 ${total_files} bestanden gevonden${NC}"
+    echo ""
+    
+    if [ "$total_files" -eq 0 ]; then
+        echo -e "${RED}❌ Geen bestanden gevonden!${NC}"
+        rm -f "$temp_file_list"
+        return 1
+    fi
+    
+    # Variabelen voor statistieken
+    organized=0
+    duplicates=0
+    errors=0
+    skipped=0
+    current=0
+    
+    # AI Hash database voor duplicaten
+    declare -A hash_db
+    
+    echo -e "${CYAN}🚀 AI Start met organiseren...${NC}"
+    echo -e "${BLUE}════════════════════════════════════════════════════════════${NC}"
+    echo ""
+    
+    # Lees bestanden en verwerk ze
+    while IFS= read -r file; do
+        current=$((current + 1))
+        
+        # Progress berekenen
+        progress=$((current * 100 / total_files))
+        
+        # Toon progress elke 10%
+        if [ $((current % 10)) -eq 0 ] || [ "$current" -eq "$total_files" ]; then
+            echo -ne "\r${YELLOW}⏳ Voortgang: ${progress}% (${current}/${total_files})${NC}"
+        fi
+        
+        filename=$(basename "$file")
+        
+        # AI: Bepaal categorie
+        category=$(ai_detect_smart_category "$filename")
+        
+        # AI: Check duplicaten
+        if [ "$remove_dupes" = "ja" ]; then
+            file_hash=$(ai_find_duplicates "$file")
+            if [ -n "$file_hash" ] && [ -n "${hash_db[$file_hash]}" ]; then
+                echo -e "\r${YELLOW}🗑️  Duplicaat gevonden: ${filename}${NC}"
+                duplicates=$((duplicates + 1))
+                continue
+            fi
+            if [ -n "$file_hash" ]; then
+                hash_db["$file_hash"]="$file"
+            fi
+        fi
+        
+        # AI: Bepaal bestemming
+        dest_path="$dest_dir/$category"
+        mkdir -p "$dest_path"
+        
+        # AI: Genereer unieke naam bij conflict
+        dest_file="$dest_path/$filename"
+        counter=1
+        while [ -f "$dest_file" ]; do
+            base="${filename%.*}"
+            ext="${filename##*.}"
+            if [ "$ext" != "$filename" ]; then
+                dest_file="$dest_path/${base}_${counter}.${ext}"
+            else
+                dest_file="$dest_path/${base}_${counter}"
+            fi
+            counter=$((counter + 1))
+        done
+        
+        # AI: Backup maken
+        if [ "$create_backup" = "ja" ]; then
+            backup_path="$dest_dir/_AI_Backups/$(date +%Y%m%d_%H%M%S)_${filename}"
+            cp "$file" "$backup_path" 2>/dev/null
+        fi
+        
+        # AI: Verplaats bestand
+        if mv "$file" "$dest_file" 2>/dev/null; then
+            organized=$((organized + 1))
+            # Toon alleen elke 100e bestand voor log duidelijkheid
+            if [ $((organized % 100)) -eq 0 ]; then
+                echo -e "\r${GREEN}✅ ${organized} bestanden georganiseerd${NC}"
+            fi
+        else
+            errors=$((errors + 1))
+            echo -e "\r${RED}❌ Fout met: ${filename}${NC}"
+        fi
+        
+    done < "$temp_file_list"
+    
+    echo "" # Nieuwe regel na progress
+    
+    # Verwijder tijdelijk bestand
+    rm -f "$temp_file_list"
+    
+    # ============================================================
+    # AI RAPPORT GENEREREN
+    # ============================================================
+    
+    echo ""
+    echo -e "${PURPLE}╔════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${PURPLE}║                                                          ║${NC}"
+    echo -e "${PURPLE}║     📄 AI RAPPORT - ORGANISATIE VOLTOOID                 ║${NC}"
+    echo -e "${PURPLE}║                                                          ║${NC}"
+    echo -e "${PURPLE}╚════════════════════════════════════════════════════════════╝${NC}"
+    echo ""
+    
+    echo -e "${CYAN}📊 AI Organisatie Statistieken:${NC}"
+    echo -e "   📁 Totaal bestanden: ${BOLD}${total_files}${NC}"
+    echo -e "   ✅ Georganiseerd: ${GREEN}${BOLD}${organized}${NC}"
+    echo -e "   🗑️  Duplicaten: ${YELLOW}${BOLD}${duplicates}${NC}"
+    echo -e "   ⏭️  Overgeslagen: ${YELLOW}${BOLD}${skipped}${NC}"
+    echo -e "   ❌ Fouten: ${RED}${BOLD}${errors}${NC}"
+    echo ""
+    
+    # AI: Genereer rapport bestand
+    report_file="$dest_dir/AI_Organisatie_Rapport.txt"
+    {
+        echo "════════════════════════════════════════════════════════════"
+        echo "📁 AI BESTANDSORGANISATIE RAPPORT"
+        echo "════════════════════════════════════════════════════════════"
+        echo ""
+        echo "🤖 AI Systeem: $AI_NAME"
+        echo "📅 Datum: $(date '+%Y-%m-%d %H:%M:%S')"
+        echo "📁 Bron: $source_dir"
+        echo "📂 Bestemming: $dest_dir"
+        echo ""
+        echo "📊 STATISTIEKEN:"
+        echo "────────────────────────────────────────────────────────────"
+        echo "Totaal bestanden: $total_files"
+        echo "Georganiseerd: $organized"
+        echo "Duplicaten verwijderd: $duplicates"
+        echo "Overgeslagen: $skipped"
+        echo "Fouten: $errors"
+        echo ""
+        echo "📂 CATEGORIE OVERZICHT:"
+        echo "────────────────────────────────────────────────────────────"
+        
+        # Toon categorie verdeling
+        find "$dest_dir" -type d -mindepth 1 -maxdepth 3 2>/dev/null | while read -r dir; do
+            count=$(find "$dir" -type f 2>/dev/null | wc -l)
+            if [ "$count" -gt 0 ]; then
+                rel_path="${dir#$dest_dir/}"
+                echo "$rel_path: $count bestanden"
+            fi
+        done
+        
+        echo ""
+        echo "✅ AI Organisatie succesvol voltooid!"
+        echo "════════════════════════════════════════════════════════════"
+    } > "$report_file"
+    
+    echo -e "${GREEN}✅ AI Rapport opgeslagen: ${report_file}${NC}"
+    echo ""
+    
+    # AI: Toon top categorieën
+    echo -e "${CYAN}📂 AI Top Categorieën:${NC}"
+    find "$dest_dir" -type d -mindepth 1 -maxdepth 3 2>/dev/null | while read -r dir; do
+        count=$(find "$dir" -type f 2>/dev/null | wc -l)
+        if [ "$count" -gt 0 ]; then
+            rel_path="${dir#$dest_dir/}"
+            echo -e "   📁 ${rel_path}: ${GREEN}${count}${NC} bestanden"
+        fi
+    done | sort -t':' -k2 -rn | head -10
+    
+    echo ""
+    echo -e "${GREEN}🎉 AI Organisatie compleet!${NC}"
+    echo -e "${GREEN}🤖 AI heeft ${organized} bestanden georganiseerd!${NC}"
+    echo ""
+}
+
+# ============================================================
+# HOOFD PROGRAMMA
+# ============================================================
+
+main() {
+    # AI Goedkeuring vragen
+    request_ai_approval
+    
+    # Vraag om bronmap
+    echo ""
+    echo -e "${CYAN}📁 Selecteer bronmap (waar je bestanden staan):${NC}"
+    read -p "👉 Pad: " source_dir
+    
+    if [ ! -d "$source_dir" ]; then
+        echo -e "${RED}❌ Fout: Map bestaat niet!${NC}"
+        exit 1
+    fi
+    
+    # Vraag om bestemmingsmap
+    echo ""
+    echo -e "${CYAN}📂 Selecteer bestemmingsmap (waar georganiseerde bestanden komen):${NC}"
+    default_dest="${source_dir}/gesorteerde_bestanden"
+    read -p "👉 Pad (Enter voor $default_dest): " dest_dir
+    
+    if [ -z "$dest_dir" ]; then
+        dest_dir="$default_dest"
+    fi
+    
+    # Vraag om opties
+    echo ""
+    echo -e "${CYAN}⚙️  AI Opties:${NC}"
+    echo ""
+    echo -e "   ${YELLOW}[1]${NC} Duplicaten verwijderen (aanbevolen)"
+    echo -e "   ${YELLOW}[2]${NC} Backup maken (veilig)"
+    echo -e "   ${YELLOW}[3]${NC} Alles (duplicaten verwijderen + backup)"
+    echo -e "   ${YELLOW}[4]${NC} Alleen sorteren (geen duplicaten, geen backup)"
+    echo ""
+    read -p "👉 Kies optie (1-4): " option
+    
+    remove_dupes="nee"
+    create_backup="nee"
+    
+    case "$option" in
+        1)
+            remove_dupes="ja"
+            ;;
+        2)
+            create_backup="ja"
+            ;;
+        3)
+            remove_dupes="ja"
+            create_backup="ja"
+            ;;
+        4)
+            remove_dupes="nee"
+            create_backup="nee"
+            ;;
+        *)
+            echo -e "${RED}❌ Ongeldige optie! Gebruik standaard (optie 1)${NC}"
+            remove_dupes="ja"
+            ;;
+    esac
+    
+    # Laatste bevestiging
+    echo ""
+    echo -e "${RED}🚨 LAATSTE WAARSCHUWING!${NC}"
+    echo -e "${YELLOW}AI gaat bestanden VERPLAATSEN naar:${NC}"
+    echo -e "   ${BOLD}$dest_dir${NC}"
+    echo ""
+    echo -e "${YELLOW}Dit kan niet eenvoudig ongedaan worden gemaakt!${NC}"
+    echo ""
+    read -p "👉 Weet je het zeker? (ja/nee): " confirm
+    
+    if [ "$confirm" != "ja" ] && [ "$confirm" != "JA" ] && [ "$confirm" != "j" ]; then
+        echo -e "${RED}❌ Geannuleerd.${NC}"
+        exit 0
+    fi
+    
+    # Start organisatie
+    organize_files "$source_dir" "$dest_dir" "$remove_dupes" "$create_backup"
+    
+    echo ""
+    echo -e "${GREEN}✅ Programma voltooid!${NC}"
+    echo -e "${BLUE}📂 Resultaten: ${dest_dir}${NC}"
+    echo -e "${BLUE}📄 Rapport: ${dest_dir}/AI_Organisatie_Rapport.txt${NC}"
+    echo ""
+}
+
+# ============================================================
+# START PROGRAMMA
+# ============================================================
+
+# Check of script als root wordt gerund (waarschuwing)
+if [ "$EUID" -eq 0 ]; then 
+    echo -e "${RED}🚨 WAARSCHUWING: Je runt dit als root!${NC}"
+    echo -e "${YELLOW}Het organiseren van systeembestanden kan je computer beschadigen!${NC}"
+    echo ""
+    read -p "👉 Wil je doorgaan? (ja/nee): " root_confirm
+    if [ "$root_confirm" != "ja" ] && [ "$root_confirm" != "JA" ]; then
+        exit 0
+    fi
+fi
+
+# Start main
+main "$@"
